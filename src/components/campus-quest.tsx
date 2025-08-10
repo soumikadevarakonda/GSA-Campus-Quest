@@ -1,7 +1,6 @@
 "use client";
 
 import React, { useState, useEffect } from "react";
-import Image from "next/image";
 import { STORY } from "@/lib/story";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from "@/components/ui/card";
@@ -144,21 +143,7 @@ export default function CampusQuest() {
               <CardTitle className="text-2xl md:text-3xl text-primary font-headline">{node.title}</CardTitle>
             </CardHeader>
             <CardContent className="p-6 pt-0 text-base md:text-lg leading-relaxed">
-               {node.image && (
-                <div className="mb-6 rounded-lg overflow-hidden shadow-lg">
-                  <Image
-                    src={node.image}
-                    alt={node.title}
-                    width={600}
-                    height={400}
-                    className="w-full h-auto object-cover"
-                    data-ai-hint={node.imageHint}
-                  />
-                </div>
-              )}
-               <ScrollArea className="h-40">
-                <p className="whitespace-pre-line pr-4">{node.text}</p>
-              </ScrollArea>
+              <p className="whitespace-pre-line pr-4">{node.text}</p>
             </CardContent>
             {node.choices && node.choices.length > 0 && (
               <CardFooter className="flex flex-col sm:flex-row flex-wrap gap-4 p-6 bg-muted/50 border-t">
