@@ -2,7 +2,7 @@ import CampusQuest from "@/components/campus-quest";
 
 export default function Home() {
   return (
-    <main className="min-h-screen w-full">
+    <main className="h-screen w-full overflow-hidden">
       <CampusQuest />
     </main>
   );

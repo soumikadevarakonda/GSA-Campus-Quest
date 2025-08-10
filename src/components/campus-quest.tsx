@@ -7,6 +7,7 @@ import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle }
 import { Badge } from "@/components/ui/badge";
 import { Download, ExternalLink, Share2, RotateCw, Github, Linkedin } from "lucide-react";
 import { useToast } from "@/hooks/use-toast";
+import { ScrollArea } from "@/components/ui/scroll-area";
 
 export default function CampusQuest() {
   const [nodeId, setNodeId] = useState("start");
@@ -123,101 +124,107 @@ export default function CampusQuest() {
   }
 
   return (
-    <div className="flex flex-col h-screen p-4 sm:p-6 md:p-8">
-      <header className="text-center mb-6 flex-shrink-0">
-        <h1 className="text-4xl md:text-5xl font-bold text-primary tracking-tight font-headline">Campus Navigator</h1>
-        <p className="text-lg text-muted-foreground mt-2">
+    <div className="flex flex-col h-screen bg-background">
+      <header className="text-center p-4 sm:p-6 border-b border-border/50 bg-card/50 backdrop-blur-sm">
+        <h1 className="text-3xl md:text-4xl font-bold text-primary tracking-tight font-headline">Campus Navigator</h1>
+        <p className="text-md text-muted-foreground mt-1">
           Your interactive journey to becoming a Google Student Ambassador.
         </p>
       </header>
 
-      <main className="flex-grow flex flex-col items-center justify-center overflow-auto">
-        <div className="w-full max-w-2xl space-y-8">
-          <Card 
-            className={`shadow-xl rounded-2xl overflow-hidden border-2 border-primary/10 transition-all duration-300 ${isAnimating ? 'opacity-0 scale-95' : 'opacity-100 scale-100'}`}
-          >
-            <CardHeader className="bg-primary/5">
-              <CardTitle className="text-2xl text-primary font-headline">{node.title}</CardTitle>
-            </CardHeader>
-            <CardContent className="p-6 text-base md:text-lg leading-relaxed">
-              <p className="whitespace-pre-line">{node.text}</p>
-            </CardContent>
-            {node.choices && node.choices.length > 0 && (
-              <CardFooter className="flex flex-col sm:flex-row gap-4 p-6 bg-muted/30">
-                {node.choices.map((choice) => (
-                  <Button
-                    key={choice.id}
-                    onClick={() => choose(choice.next)}
-                    size="lg"
-                    className="w-full sm:w-auto flex-1 bg-accent hover:bg-accent/90 text-accent-foreground shadow-md transition-transform hover:scale-105"
-                  >
-                    {choice.text}
-                  </Button>
-                ))}
-              </CardFooter>
-            )}
-            {node.choices.length === 0 && (
-              <CardFooter className="flex gap-4 p-6 bg-muted/30">
-                 <Button onClick={restart} size="lg" className="flex-1 bg-accent hover:bg-accent/90 text-accent-foreground shadow-md transition-transform hover:scale-105">
-                   <RotateCw className="mr-2 h-4 w-4" /> Play Again
-                 </Button>
-              </CardFooter>
-            )}
-          </Card>
-
-          <div className="flex flex-col md:flex-row gap-6">
-            <Card className="shadow-lg rounded-2xl flex-1 animate-in fade-in slide-in-from-bottom-4 duration-500">
-              <CardHeader>
-                <CardTitle>Your Journey</CardTitle>
-                <CardDescription>The path you've taken so far.</CardDescription>
+      <div className="flex-grow grid md:grid-cols-3 overflow-hidden">
+        <main className="md:col-span-2 flex flex-col p-4 sm:p-6 md:p-8 overflow-y-auto">
+          <div className="flex-grow flex flex-col justify-center">
+            <Card 
+              className={`w-full max-w-4xl mx-auto bg-card/80 backdrop-blur-lg shadow-2xl rounded-2xl overflow-hidden border-2 border-primary/20 transition-all duration-500 ease-in-out ${isAnimating ? 'opacity-0 scale-95' : 'opacity-100 scale-100'}`}
+            >
+              <CardHeader className="bg-primary/10">
+                <CardTitle className="text-2xl md:text-3xl text-primary font-headline">{node.title}</CardTitle>
               </CardHeader>
-              <CardContent>
-                <div className="flex flex-wrap gap-2">
-                  {history.map((id, idx) => (
-                    <Badge key={idx} variant="secondary" className="font-medium">
-                      {STORY[id]?.title || 'Unknown Step'}
-                    </Badge>
+              <CardContent className="p-6 text-base md:text-lg leading-relaxed">
+                 <ScrollArea className="h-[20vh] md:h-auto md:max-h-[30vh]">
+                  <p className="whitespace-pre-line pr-4">{node.text}</p>
+                </ScrollArea>
+              </CardContent>
+              {node.choices && node.choices.length > 0 && (
+                <CardFooter className="flex flex-col sm:flex-row gap-4 p-6 bg-muted/50 border-t border-border/50">
+                  {node.choices.map((choice) => (
+                    <Button
+                      key={choice.id}
+                      onClick={() => choose(choice.next)}
+                      size="lg"
+                      className="w-full sm:w-auto flex-1 bg-accent hover:bg-accent/90 text-accent-foreground shadow-lg transition-transform hover:scale-105"
+                    >
+                      {choice.text}
+                    </Button>
                   ))}
-                </div>
-              </CardContent>
-            </Card>
-
-            <Card className="shadow-lg rounded-2xl flex-1 animate-in fade-in slide-in-from-bottom-4 duration-500 delay-100">
-              <CardHeader>
-                <CardTitle>Actions & Resources</CardTitle>
-                <CardDescription>Prepare for your application.</CardDescription>
-              </CardHeader>
-              <CardContent className="space-y-3">
-                <Button onClick={exportHighlights} variant="outline" className="w-full justify-start">
-                  <Download className="mr-2 h-4 w-4" /> Export Highlights
-                </Button>
-                <Button asChild variant="outline" className="w-full justify-start">
-                  <a href="https://build.google.com/intl/en/programs/student-ambassadors/" target="_blank" rel="noopener noreferrer">
-                    <ExternalLink className="mr-2 h-4 w-4" /> Application Page
-                  </a>
-                </Button>
-                <Button onClick={handleShare} variant="outline" className="w-full justify-start">
-                  <Share2 className="mr-2 h-4 w-4" /> Share Link
-                </Button>
-                 <Button onClick={restart} variant="destructive" className="w-full justify-start">
-                    <RotateCw className="mr-2 h-4 w-4" /> Start Over
-                </Button>
-              </CardContent>
+                </CardFooter>
+              )}
+              {node.choices.length === 0 && (
+                <CardFooter className="flex gap-4 p-6 bg-muted/50 border-t border-border/50">
+                   <Button onClick={restart} size="lg" className="flex-1 bg-accent hover:bg-accent/90 text-accent-foreground shadow-lg transition-transform hover:scale-105">
+                     <RotateCw className="mr-2 h-4 w-4" /> Play Again
+                   </Button>
+                </CardFooter>
+              )}
             </Card>
           </div>
-        </div>
-      </main>
+        </main>
+        
+        <aside className="md:col-span-1 flex flex-col gap-6 p-4 sm:p-6 bg-card/50 border-l border-border/50 overflow-y-auto">
+          <Card className="shadow-lg rounded-2xl flex-1 animate-in fade-in slide-in-from-bottom-4 duration-500 bg-card/80">
+            <CardHeader>
+              <CardTitle>Your Journey</CardTitle>
+              <CardDescription>The path you've taken so far.</CardDescription>
+            </CardHeader>
+            <CardContent>
+               <ScrollArea className="h-40">
+                <div className="flex flex-wrap gap-2 pr-4">
+                    {history.map((id, idx) => (
+                      <Badge key={idx} variant="secondary" className="font-medium text-sm p-2">
+                        {STORY[id]?.title || 'Unknown Step'}
+                      </Badge>
+                    ))}
+                  </div>
+              </ScrollArea>
+            </CardContent>
+          </Card>
 
-       <footer className="mt-8 text-center text-sm text-muted-foreground flex-shrink-0">
+          <Card className="shadow-lg rounded-2xl flex-1 animate-in fade-in slide-in-from-bottom-4 duration-500 delay-100 bg-card/80">
+            <CardHeader>
+              <CardTitle>Actions & Resources</CardTitle>
+              <CardDescription>Prepare for your application.</CardDescription>
+            </CardHeader>
+            <CardContent className="space-y-3">
+              <Button onClick={exportHighlights} variant="outline" className="w-full justify-start text-md py-6">
+                <Download className="mr-3 h-5 w-5" /> Export Highlights
+              </Button>
+              <Button asChild variant="outline" className="w-full justify-start text-md py-6">
+                <a href="https://build.google.com/intl/en/programs/student-ambassadors/" target="_blank" rel="noopener noreferrer">
+                  <ExternalLink className="mr-3 h-5 w-5" /> Application Page
+                </a>
+              </Button>
+              <Button onClick={handleShare} variant="outline" className="w-full justify-start text-md py-6">
+                <Share2 className="mr-3 h-5 w-5" /> Share Link
+              </Button>
+               <Button onClick={restart} variant="destructive" className="w-full justify-start text-md py-6">
+                  <RotateCw className="mr-3 h-5 w-5" /> Start Over
+              </Button>
+            </CardContent>
+          </Card>
+        </aside>
+      </div>
+
+       <footer className="p-4 text-center text-sm text-muted-foreground border-t border-border/50 bg-card/50">
           <p>Built by Soumika Devarakonda</p>
           <div className="flex items-center justify-center gap-4 mt-2">
-            <a href="https://github.com/soumikadevarakonda" target="_blank" rel="noopener noreferrer" className="hover:text-primary">
+            <a href="https://github.com/soumikadevarakonda" target="_blank" rel="noopener noreferrer" className="hover:text-primary transition-colors">
               <Github className="h-5 w-5" />
             </a>
-            <a href="https://linkedin.com/in/soumikadevarakonda" target="_blank" rel="noopener noreferrer" className="hover:text-primary">
+            <a href="https://linkedin.com/in/soumikadevarakonda" target="_blank" rel="noopener noreferrer" className="hover:text-primary transition-colors">
               <Linkedin className="h-5 w-5" />
             </a>
-            <a href="https://github.com/google/firebase-studio-project-starter" target="_blank" rel="noopener noreferrer" className="hover:text-primary flex items-center gap-1">
+            <a href="https://github.com/google/firebase-studio-project-starter" target="_blank" rel="noopener noreferrer" className="hover:text-primary flex items-center gap-1 transition-colors">
               <Share2 className="h-5 w-5" /> Repo
             </a>
           </div>
