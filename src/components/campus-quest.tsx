@@ -5,7 +5,7 @@ import { STORY } from "@/lib/story";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
-import { Download, ExternalLink, Share2, RotateCw, Play } from "lucide-react";
+import { Download, ExternalLink, Share2, RotateCw, Play, Github, Linkedin } from "lucide-react";
 import { useToast } from "@/hooks/use-toast";
 
 export default function CampusQuest() {
@@ -201,7 +201,18 @@ export default function CampusQuest() {
         </div>
       </div>
        <footer className="mt-12 text-center text-sm text-muted-foreground">
-          Recalculating... towards innovation.
+          <p>Built by Soumika Devarakonda</p>
+          <div className="flex items-center justify-center gap-4 mt-2">
+            <a href="https://github.com/your-github" target="_blank" rel="noopener noreferrer" className="hover:text-primary">
+              <Github className="h-5 w-5" />
+            </a>
+            <a href="https://linkedin.com/in/your-linkedin" target="_blank" rel="noopener noreferrer" className="hover:text-primary">
+              <Linkedin className="h-5 w-5" />
+            </a>
+            <a href="https://github.com/your-repo" target="_blank" rel="noopener noreferrer" className="hover:text-primary flex items-center gap-1">
+              <Share2 className="h-5 w-5" /> Repo
+            </a>
+          </div>
         </footer>
     </div>
   );
