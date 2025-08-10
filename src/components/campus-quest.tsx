@@ -5,13 +5,14 @@ import { STORY } from "@/lib/story";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
-import { Download, ExternalLink, Share2, RotateCw, Play, Github, Linkedin } from "lucide-react";
+import { Download, ExternalLink, Share2, RotateCw, Github, Linkedin } from "lucide-react";
 import { useToast } from "@/hooks/use-toast";
 
 export default function CampusQuest() {
   const [nodeId, setNodeId] = useState("start");
   const [history, setHistory] = useState<string[]>(["start"]);
   const [isClient, setIsClient] = useState(false);
+  const [isAnimating, setIsAnimating] = useState(false);
   const { toast } = useToast();
 
   useEffect(() => {
@@ -78,15 +79,24 @@ export default function CampusQuest() {
 
     if (nextId === 'export') {
       exportHighlights();
+      return;
     }
 
-    setNodeId(nextId);
-    setHistory((h) => [...h, nextId]);
+    setIsAnimating(true);
+    setTimeout(() => {
+      setNodeId(nextId);
+      setHistory((h) => [...h, nextId]);
+      setIsAnimating(false);
+    }, 300);
   }
 
   function restart() {
-    setNodeId("start");
-    setHistory(["start"]);
+    setIsAnimating(true);
+    setTimeout(() => {
+      setNodeId("start");
+      setHistory(["start"]);
+      setIsAnimating(false);
+    }, 300);
   }
 
   function handleShare() {
@@ -113,17 +123,19 @@ export default function CampusQuest() {
   }
 
   return (
-    <div className="w-full max-w-6xl mx-auto">
-      <header className="text-center mb-8">
+    <div className="flex flex-col h-screen p-4 sm:p-6 md:p-8">
+      <header className="text-center mb-6 flex-shrink-0">
         <h1 className="text-4xl md:text-5xl font-bold text-primary tracking-tight font-headline">Campus Navigator</h1>
         <p className="text-lg text-muted-foreground mt-2">
           Your interactive journey to becoming a Google Student Ambassador.
         </p>
       </header>
 
-      <div className="grid grid-cols-1 lg:grid-cols-3 gap-8 items-start">
-        <div className="lg:col-span-2 space-y-8">
-          <Card className="shadow-xl rounded-2xl overflow-hidden border-2 border-primary/10">
+      <main className="flex-grow flex flex-col items-center justify-center overflow-auto">
+        <div className="w-full max-w-2xl space-y-8">
+          <Card 
+            className={`shadow-xl rounded-2xl overflow-hidden border-2 border-primary/10 transition-all duration-300 ${isAnimating ? 'opacity-0 scale-95' : 'opacity-100 scale-100'}`}
+          >
             <CardHeader className="bg-primary/5">
               <CardTitle className="text-2xl text-primary font-headline">{node.title}</CardTitle>
             </CardHeader>
@@ -152,64 +164,60 @@ export default function CampusQuest() {
               </CardFooter>
             )}
           </Card>
-        </div>
 
-        <div className="lg:col-span-1 space-y-6">
-          <Card className="shadow-lg rounded-2xl">
-            <CardHeader>
-              <CardTitle>Your Journey</CardTitle>
-              <CardDescription>This is the path you've taken so far.</CardDescription>
-            </CardHeader>
-            <CardContent>
-              <div className="flex flex-wrap gap-2">
-                {history.map((id, idx) => (
-                  <Badge key={idx} variant="secondary" className="font-medium">
-                    {STORY[id]?.title || 'Unknown Step'}
-                  </Badge>
-                ))}
-              </div>
-            </CardContent>
-          </Card>
+          <div className="flex flex-col md:flex-row gap-6">
+            <Card className="shadow-lg rounded-2xl flex-1 animate-in fade-in slide-in-from-bottom-4 duration-500">
+              <CardHeader>
+                <CardTitle>Your Journey</CardTitle>
+                <CardDescription>The path you've taken so far.</CardDescription>
+              </CardHeader>
+              <CardContent>
+                <div className="flex flex-wrap gap-2">
+                  {history.map((id, idx) => (
+                    <Badge key={idx} variant="secondary" className="font-medium">
+                      {STORY[id]?.title || 'Unknown Step'}
+                    </Badge>
+                  ))}
+                </div>
+              </CardContent>
+            </Card>
 
-          <Card className="shadow-lg rounded-2xl">
-            <CardHeader>
-              <CardTitle>Actions & Resources</CardTitle>
-              <CardDescription>Prepare for your application.</CardDescription>
-            </CardHeader>
-            <CardContent className="space-y-3">
-              <Button onClick={exportHighlights} variant="outline" className="w-full justify-start">
-                <Download className="mr-2 h-4 w-4" /> Export Highlights
-              </Button>
-              <Button asChild variant="outline" className="w-full justify-start">
-                <a href="https://build.google.com/intl/en/programs/student-ambassadors/" target="_blank" rel="noopener noreferrer">
-                  <ExternalLink className="mr-2 h-4 w-4" /> Open Application Page
-                </a>
-              </Button>
-              <Button onClick={handleShare} variant="outline" className="w-full justify-start">
-                <Share2 className="mr-2 h-4 w-4" /> Copy Share Link
-              </Button>
-              <Button onClick={restart} variant="destructive" className="w-full justify-start">
-                  <RotateCw className="mr-2 h-4 w-4" /> Start Over
-              </Button>
-            </CardContent>
-            <CardFooter>
-                 <p className="text-xs text-muted-foreground">
-                    Tip: Attach your exported highlights and a link to this game in your application!
-                </p>
-            </CardFooter>
-          </Card>
+            <Card className="shadow-lg rounded-2xl flex-1 animate-in fade-in slide-in-from-bottom-4 duration-500 delay-100">
+              <CardHeader>
+                <CardTitle>Actions & Resources</CardTitle>
+                <CardDescription>Prepare for your application.</CardDescription>
+              </CardHeader>
+              <CardContent className="space-y-3">
+                <Button onClick={exportHighlights} variant="outline" className="w-full justify-start">
+                  <Download className="mr-2 h-4 w-4" /> Export Highlights
+                </Button>
+                <Button asChild variant="outline" className="w-full justify-start">
+                  <a href="https://build.google.com/intl/en/programs/student-ambassadors/" target="_blank" rel="noopener noreferrer">
+                    <ExternalLink className="mr-2 h-4 w-4" /> Application Page
+                  </a>
+                </Button>
+                <Button onClick={handleShare} variant="outline" className="w-full justify-start">
+                  <Share2 className="mr-2 h-4 w-4" /> Share Link
+                </Button>
+                 <Button onClick={restart} variant="destructive" className="w-full justify-start">
+                    <RotateCw className="mr-2 h-4 w-4" /> Start Over
+                </Button>
+              </CardContent>
+            </Card>
+          </div>
         </div>
-      </div>
-       <footer className="mt-12 text-center text-sm text-muted-foreground">
+      </main>
+
+       <footer className="mt-8 text-center text-sm text-muted-foreground flex-shrink-0">
           <p>Built by Soumika Devarakonda</p>
           <div className="flex items-center justify-center gap-4 mt-2">
-            <a href="https://github.com/your-github" target="_blank" rel="noopener noreferrer" className="hover:text-primary">
+            <a href="https://github.com/soumikadevarakonda" target="_blank" rel="noopener noreferrer" className="hover:text-primary">
               <Github className="h-5 w-5" />
             </a>
-            <a href="https://linkedin.com/in/your-linkedin" target="_blank" rel="noopener noreferrer" className="hover:text-primary">
+            <a href="https://linkedin.com/in/soumikadevarakonda" target="_blank" rel="noopener noreferrer" className="hover:text-primary">
               <Linkedin className="h-5 w-5" />
             </a>
-            <a href="https://github.com/your-repo" target="_blank" rel="noopener noreferrer" className="hover:text-primary flex items-center gap-1">
+            <a href="https://github.com/google/firebase-studio-project-starter" target="_blank" rel="noopener noreferrer" className="hover:text-primary flex items-center gap-1">
               <Share2 className="h-5 w-5" /> Repo
             </a>
           </div>
