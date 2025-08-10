@@ -1,3 +1,4 @@
+
 "use client";
 
 import React, { useState, useEffect } from "react";
@@ -143,7 +144,9 @@ export default function CampusQuest() {
               <CardTitle className="text-2xl md:text-3xl text-primary font-headline">{node.title}</CardTitle>
             </CardHeader>
             <CardContent className="p-6 pt-0 text-base md:text-lg leading-relaxed">
-              <p className="whitespace-pre-line pr-4">{node.text}</p>
+              <ScrollArea className="h-[200px] pr-4">
+                <p className="whitespace-pre-line">{node.text}</p>
+              </ScrollArea>
             </CardContent>
             {node.choices && node.choices.length > 0 && (
               <CardFooter className="flex flex-col sm:flex-row flex-wrap gap-4 p-6 bg-muted/50 border-t">
@@ -216,13 +219,13 @@ export default function CampusQuest() {
        <footer className="p-4 text-center text-sm text-muted-foreground border-t">
           <p>Built by Soumika Devarakonda</p>
           <div className="flex items-center justify-center gap-4 mt-2">
-            <a href="https://github.com/soumikadevarakonda" target="_blank" rel="noopener noreferrer" className="hover:text-primary transition-colors">
+            <a href="https://github.com/soumikadevarakonda/" target="_blank" rel="noopener noreferrer" className="hover:text-primary transition-colors">
               <Github className="h-5 w-5" />
             </a>
-            <a href="https://linkedin.com/in/soumikadevarakonda" target="_blank" rel="noopener noreferrer" className="hover:text-primary transition-colors">
+            <a href="https://www.linkedin.com/in/soumikadevarakonda/" target="_blank" rel="noopener noreferrer" className="hover:text-primary transition-colors">
               <Linkedin className="h-5 w-5" />
             </a>
-            <a href="https://github.com/google/firebase-studio-project-starter" target="_blank" rel="noopener noreferrer" className="hover:text-primary flex items-center gap-1 transition-colors">
+            <a href="https://github.com/soumikadevarakonda/GSA-Campus-Quest" target="_blank" rel="noopener noreferrer" className="hover:text-primary flex items-center gap-1 transition-colors">
               <Share2 className="h-5 w-5" /> Repo
             </a>
           </div>
