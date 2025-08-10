@@ -128,7 +128,7 @@ export default function CampusQuest() {
 
   return (
     <div className="flex flex-col min-h-screen bg-background">
-      <header className="sticky top-0 z-10 text-center p-4 sm:p-6 border-b border-border/50 bg-card/50 backdrop-blur-sm">
+       <header className="sticky top-0 z-10 text-center p-4 sm:p-6 border-b border-border/50 bg-card/50 backdrop-blur-sm">
         <h1 className="text-3xl md:text-4xl font-bold text-primary tracking-tight font-headline">Campus Navigator</h1>
         <p className="text-md text-muted-foreground mt-1">
           Your interactive journey to becoming a Google Student Ambassador.
@@ -140,12 +140,12 @@ export default function CampusQuest() {
           <Card 
             className={`w-full bg-card/80 backdrop-blur-lg shadow-2xl rounded-2xl overflow-hidden border-2 border-primary/20 transition-all duration-500 ease-in-out ${isAnimating ? 'opacity-0 scale-95' : 'opacity-100 scale-100'}`}
           >
-            <CardHeader className="bg-primary/10">
-              <CardTitle className="text-2xl md:text-3xl text-primary font-headline">{node.title}</CardTitle>
-            </CardHeader>
-            <CardContent className="p-6 text-base md:text-lg leading-relaxed">
+            <CardHeader className="bg-primary/10 p-0">
+              <div className="p-6">
+                <CardTitle className="text-2xl md:text-3xl text-primary font-headline">{node.title}</CardTitle>
+              </div>
               {node.image && (
-                <div className="mb-6 rounded-lg overflow-hidden shadow-lg">
+                <div className="mt-2 shadow-lg">
                   <Image
                     src={node.image}
                     alt={node.title}
@@ -156,6 +156,8 @@ export default function CampusQuest() {
                   />
                 </div>
               )}
+            </CardHeader>
+            <CardContent className="p-6 text-base md:text-lg leading-relaxed">
                <ScrollArea className="h-40">
                 <p className="whitespace-pre-line pr-4">{node.text}</p>
               </ScrollArea>
