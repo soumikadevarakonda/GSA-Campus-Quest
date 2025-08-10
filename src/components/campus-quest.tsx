@@ -144,7 +144,7 @@ export default function CampusQuest() {
               <CardTitle className="text-2xl md:text-3xl text-primary font-headline">{node.title}</CardTitle>
             </CardHeader>
             <CardContent className="p-6 pt-0 text-base md:text-lg leading-relaxed">
-              <ScrollArea className="h-[200px] pr-4">
+              <ScrollArea className="max-h-[40vh] pr-4">
                 <p className="whitespace-pre-line">{node.text}</p>
               </ScrollArea>
             </CardContent>
