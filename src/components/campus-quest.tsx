@@ -88,6 +88,7 @@ export default function CampusQuest() {
       setNodeId(nextId);
       setHistory((h) => [...h, nextId]);
       setIsAnimating(false);
+      window.scrollTo({ top: 0, behavior: 'smooth' });
     }, 300);
   }
 
@@ -97,6 +98,7 @@ export default function CampusQuest() {
       setNodeId("start");
       setHistory(["start"]);
       setIsAnimating(false);
+      window.scrollTo({ top: 0, behavior: 'smooth' });
     }, 300);
   }
 
@@ -124,54 +126,52 @@ export default function CampusQuest() {
   }
 
   return (
-    <div className="flex flex-col h-screen bg-background">
-      <header className="text-center p-4 sm:p-6 border-b border-border/50 bg-card/50 backdrop-blur-sm">
+    <div className="flex flex-col min-h-screen bg-background">
+      <header className="sticky top-0 z-10 text-center p-4 sm:p-6 border-b border-border/50 bg-card/50 backdrop-blur-sm">
         <h1 className="text-3xl md:text-4xl font-bold text-primary tracking-tight font-headline">Campus Navigator</h1>
         <p className="text-md text-muted-foreground mt-1">
           Your interactive journey to becoming a Google Student Ambassador.
         </p>
       </header>
 
-      <div className="flex-grow grid md:grid-cols-3 overflow-hidden">
-        <main className="md:col-span-2 flex flex-col p-4 sm:p-6 md:p-8 overflow-y-auto">
-          <div className="flex-grow flex flex-col justify-center">
-            <Card 
-              className={`w-full max-w-4xl mx-auto bg-card/80 backdrop-blur-lg shadow-2xl rounded-2xl overflow-hidden border-2 border-primary/20 transition-all duration-500 ease-in-out ${isAnimating ? 'opacity-0 scale-95' : 'opacity-100 scale-100'}`}
-            >
-              <CardHeader className="bg-primary/10">
-                <CardTitle className="text-2xl md:text-3xl text-primary font-headline">{node.title}</CardTitle>
-              </CardHeader>
-              <CardContent className="p-6 text-base md:text-lg leading-relaxed">
-                 <ScrollArea className="h-[20vh] md:h-auto md:max-h-[30vh]">
-                  <p className="whitespace-pre-line pr-4">{node.text}</p>
-                </ScrollArea>
-              </CardContent>
-              {node.choices && node.choices.length > 0 && (
-                <CardFooter className="flex flex-col sm:flex-row gap-4 p-6 bg-muted/50 border-t border-border/50">
-                  {node.choices.map((choice) => (
-                    <Button
-                      key={choice.id}
-                      onClick={() => choose(choice.next)}
-                      size="lg"
-                      className="w-full sm:w-auto flex-1 bg-accent hover:bg-accent/90 text-accent-foreground shadow-lg transition-transform hover:scale-105"
-                    >
-                      {choice.text}
-                    </Button>
-                  ))}
-                </CardFooter>
-              )}
-              {node.choices.length === 0 && (
-                <CardFooter className="flex gap-4 p-6 bg-muted/50 border-t border-border/50">
-                   <Button onClick={restart} size="lg" className="flex-1 bg-accent hover:bg-accent/90 text-accent-foreground shadow-lg transition-transform hover:scale-105">
-                     <RotateCw className="mr-2 h-4 w-4" /> Play Again
-                   </Button>
-                </CardFooter>
-              )}
-            </Card>
-          </div>
+      <div className="flex-grow flex flex-col items-center w-full p-4 sm:p-6 md:p-8">
+        <main className="w-full max-w-4xl mb-8">
+          <Card 
+            className={`w-full bg-card/80 backdrop-blur-lg shadow-2xl rounded-2xl overflow-hidden border-2 border-primary/20 transition-all duration-500 ease-in-out ${isAnimating ? 'opacity-0 scale-95' : 'opacity-100 scale-100'}`}
+          >
+            <CardHeader className="bg-primary/10">
+              <CardTitle className="text-2xl md:text-3xl text-primary font-headline">{node.title}</CardTitle>
+            </CardHeader>
+            <CardContent className="p-6 text-base md:text-lg leading-relaxed">
+               <ScrollArea className="h-64">
+                <p className="whitespace-pre-line pr-4">{node.text}</p>
+              </ScrollArea>
+            </CardContent>
+            {node.choices && node.choices.length > 0 && (
+              <CardFooter className="flex flex-col sm:flex-row flex-wrap gap-4 p-6 bg-muted/50 border-t border-border/50">
+                {node.choices.map((choice) => (
+                  <Button
+                    key={choice.id}
+                    onClick={() => choose(choice.next)}
+                    size="lg"
+                    className="w-full sm:w-auto flex-1 bg-accent hover:bg-accent/90 text-accent-foreground shadow-lg transition-transform hover:scale-105"
+                  >
+                    {choice.text}
+                  </Button>
+                ))}
+              </CardFooter>
+            )}
+            {node.choices.length === 0 && (
+              <CardFooter className="flex gap-4 p-6 bg-muted/50 border-t border-border/50">
+                 <Button onClick={restart} size="lg" className="flex-1 bg-accent hover:bg-accent/90 text-accent-foreground shadow-lg transition-transform hover:scale-105">
+                   <RotateCw className="mr-2 h-4 w-4" /> Play Again
+                 </Button>
+              </CardFooter>
+            )}
+          </Card>
         </main>
         
-        <aside className="md:col-span-1 flex flex-col gap-6 p-4 sm:p-6 bg-card/50 border-l border-border/50 overflow-y-auto">
+        <aside className="w-full max-w-4xl grid md:grid-cols-2 gap-6">
           <Card className="shadow-lg rounded-2xl flex-1 animate-in fade-in slide-in-from-bottom-4 duration-500 bg-card/80">
             <CardHeader>
               <CardTitle>Your Journey</CardTitle>
