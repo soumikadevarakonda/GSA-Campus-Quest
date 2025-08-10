@@ -128,8 +128,8 @@ export default function CampusQuest() {
 
   return (
     <div className="flex flex-col min-h-screen bg-background">
-       <header className="sticky top-0 z-10 text-center p-4 sm:p-6 border-b border-border/50 bg-card/50 backdrop-blur-sm">
-        <h1 className="text-3xl md:text-4xl font-bold text-primary tracking-tight font-headline">Campus Navigator</h1>
+       <header className="sticky top-0 z-10 text-center p-4 sm:p-6 border-b">
+        <h1 className="text-3xl md:text-4xl font-bold tracking-tight">Campus Navigator</h1>
         <p className="text-md text-muted-foreground mt-1">
           Your interactive journey to becoming a Google Student Ambassador.
         </p>
@@ -140,12 +140,12 @@ export default function CampusQuest() {
           <Card 
             className={`w-full bg-card/80 backdrop-blur-lg shadow-2xl rounded-2xl overflow-hidden border-2 border-primary/20 transition-all duration-500 ease-in-out ${isAnimating ? 'opacity-0 scale-95' : 'opacity-100 scale-100'}`}
           >
-            <CardHeader className="bg-primary/10 p-0">
-              <div className="p-6">
-                <CardTitle className="text-2xl md:text-3xl text-primary font-headline">{node.title}</CardTitle>
-              </div>
-              {node.image && (
-                <div className="mt-2 shadow-lg">
+            <CardHeader className="p-6">
+              <CardTitle className="text-2xl md:text-3xl text-primary font-headline">{node.title}</CardTitle>
+            </CardHeader>
+            <CardContent className="p-6 pt-0 text-base md:text-lg leading-relaxed">
+               {node.image && (
+                <div className="mb-6 rounded-lg overflow-hidden shadow-lg">
                   <Image
                     src={node.image}
                     alt={node.title}
@@ -156,20 +156,18 @@ export default function CampusQuest() {
                   />
                 </div>
               )}
-            </CardHeader>
-            <CardContent className="p-6 text-base md:text-lg leading-relaxed">
                <ScrollArea className="h-40">
                 <p className="whitespace-pre-line pr-4">{node.text}</p>
               </ScrollArea>
             </CardContent>
             {node.choices && node.choices.length > 0 && (
-              <CardFooter className="flex flex-col sm:flex-row flex-wrap gap-4 p-6 bg-muted/50 border-t border-border/50">
+              <CardFooter className="flex flex-col sm:flex-row flex-wrap gap-4 p-6 bg-muted/50 border-t">
                 {node.choices.map((choice) => (
                   <Button
                     key={choice.id}
                     onClick={() => choose(choice.next)}
                     size="lg"
-                    className="w-full sm:w-auto flex-1 bg-accent hover:bg-accent/90 text-accent-foreground shadow-lg transition-transform hover:scale-105"
+                    className="w-full sm:w-auto flex-1 bg-primary hover:bg-primary/90 text-primary-foreground shadow-lg transition-transform hover:scale-105"
                   >
                     {choice.text}
                   </Button>
@@ -177,8 +175,8 @@ export default function CampusQuest() {
               </CardFooter>
             )}
             {node.choices.length === 0 && (
-              <CardFooter className="flex gap-4 p-6 bg-muted/50 border-t border-border/50">
-                 <Button onClick={restart} size="lg" className="flex-1 bg-accent hover:bg-accent/90 text-accent-foreground shadow-lg transition-transform hover:scale-105">
+              <CardFooter className="flex gap-4 p-6 bg-muted/50 border-t">
+                 <Button onClick={restart} size="lg" className="flex-1 bg-primary hover:bg-primary/90 text-primary-foreground shadow-lg transition-transform hover:scale-105">
                    <RotateCw className="mr-2 h-4 w-4" /> Play Again
                  </Button>
               </CardFooter>
@@ -187,7 +185,7 @@ export default function CampusQuest() {
         </main>
         
         <aside className="w-full max-w-4xl grid md:grid-cols-2 gap-6">
-          <Card className="shadow-lg rounded-2xl flex-1 animate-in fade-in slide-in-from-bottom-4 duration-500 bg-card/80">
+          <Card className="shadow-lg rounded-2xl flex-1 animate-in fade-in slide-in-from-bottom-4 duration-500">
             <CardHeader>
               <CardTitle>Your Journey</CardTitle>
               <CardDescription>The path you've taken so far.</CardDescription>
@@ -205,7 +203,7 @@ export default function CampusQuest() {
             </CardContent>
           </Card>
 
-          <Card className="shadow-lg rounded-2xl flex-1 animate-in fade-in slide-in-from-bottom-4 duration-500 delay-100 bg-card/80">
+          <Card className="shadow-lg rounded-2xl flex-1 animate-in fade-in slide-in-from-bottom-4 duration-500 delay-100">
             <CardHeader>
               <CardTitle>Actions & Resources</CardTitle>
               <CardDescription>Prepare for your application.</CardDescription>
@@ -230,7 +228,7 @@ export default function CampusQuest() {
         </aside>
       </div>
 
-       <footer className="p-4 text-center text-sm text-muted-foreground border-t border-border/50 bg-card/50">
+       <footer className="p-4 text-center text-sm text-muted-foreground border-t">
           <p>Built by Soumika Devarakonda</p>
           <div className="flex items-center justify-center gap-4 mt-2">
             <a href="https://github.com/soumikadevarakonda" target="_blank" rel="noopener noreferrer" className="hover:text-primary transition-colors">
